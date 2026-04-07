@@ -133,21 +133,7 @@ const PDFViewer = ({ route, navigation }) => {
       console.error('Error loading PDF dimensions:', err);
     }
   };
-
-  const requestStoragePermission = async () => {
-    if (Platform.OS !== 'android') return true;
-    try {
-      const granted = await PermissionsAndroid.request(
-        PermissionsAndroid.PERMISSIONS.WRITE_EXTERNAL_STORAGE
-      );
-      return granted === PermissionsAndroid.RESULTS.GRANTED;
-    } catch (err) {
-      console.warn('Permission error:', err);
-      return false;
-    }
-  };
  
-
   const handleSignatureOK = useCallback((sig) => {
     if (sig && sig.length > 100) {
       setSignature(sig);
@@ -301,36 +287,70 @@ const PDFViewer = ({ route, navigation }) => {
   // };
 
   const downloadSignedPdf = async () => {
+    if (!signedPath) {
+      Alert.alert('Error', 'No signed PDF available.');
+      return;
+    }
+
     try {
-      if (!signedPath) {
-        Alert.alert('Error', 'No signed PDF available.');
+      const fileExists = await RNFS.exists(signedPath);
+      if (!fileExists) {
+        Alert.alert('Error', 'Signed PDF file not found on device.');
         return;
       }
+  
+      if (Platform.OS === 'android') {
+        const granted = await PermissionsAndroid.request(
+          PermissionsAndroid.PERMISSIONS.WRITE_EXTERNAL_STORAGE,
+          {
+            title: 'Storage Permission',
+            message: 'App needs access to save the signed document.',
+            buttonNeutral: 'Ask Me Later',
+            buttonNegative: 'Cancel',
+            buttonPositive: 'OK',
+          }
+        );
 
-      // Ensure file exists
-      const exists = await RNFS.exists(signedPath);
-      if (!exists) {
-        Alert.alert('Error', 'Signed PDF file not found.');
-        return;
+        if (granted !== PermissionsAndroid.RESULTS.GRANTED) {
+          Alert.alert('Permission Denied', 'Cannot save file without storage permission.');
+          return;
+        }
       }
-  
-      const destPath = `${RNFS.DocumentDirectoryPath}/signed_document_${Date.now()}.pdf`;
-  
+ 
+      const fileName = `signed_document_${Date.now()}.pdf`;
+      const downloadDir = Platform.OS === 'android' 
+        ? RNFS.DownloadDirectoryPath 
+        : RNFS.DocumentDirectoryPath;
+
+      const destPath = `${downloadDir}/${fileName}`;
+
       await RNFS.copyFile(signedPath, destPath);
-  
-      const fileUri = Platform.OS === 'android' ? `file://${destPath}` : destPath;
 
-      console.log('Sharing file URI:', fileUri);  
-  
-      await Share.open({
-        url: fileUri,
+      console.log('Signed PDF saved to:', destPath);
+ 
+      const shareOptions = {
+        url: Platform.OS === 'android' ? `file://${destPath}` : destPath,
         type: 'application/pdf',
-        title: 'Signed PDF',
+        title: 'Signed Document',
+        message: 'Here is your signed document',
         failOnCancel: false,
-      });
+      };
+
+      await Share.open(shareOptions);
+
+      Alert.alert('Success', 'Signed document saved and ready to share.');
+
     } catch (err) {
-      console.error('Share error:', err);
-      Alert.alert('Error', 'Failed to save/share the document.');
+      console.error('Download/Share Error:', err);
+
+      if (err?.message?.includes('User did not share') || err?.message?.includes('cancel')) {
+        return;
+      }
+
+      Alert.alert(
+        'Failed to Save',
+        'Could not save or share the document. Try again.'
+      );
     }
   };
  

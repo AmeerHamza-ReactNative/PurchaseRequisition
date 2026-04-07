@@ -1809,4 +1809,3 @@ const styles = StyleSheet.create({
   shipmentRow: { flexDirection: 'row', paddingVertical: 12, paddingHorizontal: 12, borderBottomWidth: 1, borderBottomColor: '#e2e8f0', alignItems: 'center', gap: 6 },
   shipmentCell: { justifyContent: 'center', alignItems: 'center' },
 });
-
