@@ -1,97 +1,139 @@
-This is a new [**React Native**](https://reactnative.dev) project, bootstrapped using [`@react-native-community/cli`](https://github.com/react-native-community/cli).
+📦 Purchase Requisition – Procurement Management App (React Native)
 
-# Getting Started
+A role-based Procurement Management mobile application built with React Native and REST APIs. The system manages RFQs (Request for Quotations), vendor management, order tracking, and shipment receiving workflows in a structured enterprise-level design.
 
-> **Note**: Make sure you have completed the [Set Up Your Environment](https://reactnative.dev/docs/set-up-your-environment) guide before proceeding.
+This project is primarily focused on frontend development and workflow implementation, where REST APIs were integrated to connect and display real backend data.
 
-## Step 1: Start Metro
+---
 
-First, you will need to run **Metro**, the JavaScript build tool for React Native.
+📊 Dashboard (Analytics Overview)
 
-To start the Metro dev server, run the following command from the root of your React Native project:
+The Dashboard provides a high-level overview of system activity.
 
-```sh
-# Using npm
-npm start
+Features:
 
-# OR using Yarn
-yarn start
-```
+• Basic analytics graphs for procurement insights  
+• Overview of RFQs and order flow  
+• Quick navigation to RFQ, Vendors, and Profile sections  
+• System performance and status visualization  
 
-## Step 2: Build and run your app
+---
 
-With Metro running, open a new terminal window/pane from the root of your React Native project, and use one of the following commands to build and run your Android or iOS app:
+📄 RFQ (Request for Quotation) Module
 
-### Android
+The RFQ module is the core of the application.
 
-```sh
-# Using npm
-npm run android
+RFQ List:
 
-# OR using Yarn
-yarn android
-```
+• Displays all RFQs in a structured list  
+• Each RFQ is expandable to show item-level details  
 
-### iOS
+RFQ Detail View:
 
-For iOS, remember to install CocoaPods dependencies (this only needs to be run on first clone or after updating native deps).
+• View all items inside a selected RFQ  
+• Navigate in two ways:
+  - View Orders (full RFQ workflow view)  
+  - Tap individual items inside RFQ expanded view  
 
-The first time you create a new project, run the Ruby bundler to install CocoaPods itself:
+Quotation Submission:
 
-```sh
-bundle install
-```
+• If no quotation has been submitted:
+  - User can submit quotation for RFQ items  
+  - Enter quantity, price per item, and item details  
+  - Submit quotation via REST API integration  
 
-Then, and every time you update your native dependencies, run:
+Order Tracking (View Orders Flow):
 
-```sh
-bundle exec pod install
-```
+• Full RFQ order detail screen  
+• Displays current status:
+  - Shipped  
+  - Partially Shipped  
+  - Completed  
+  - Cancelled  
 
-For more information, please visit [CocoaPods Getting Started guide](https://guides.cocoapods.org/using/getting-started.html).
+Shipment Handling:
 
-```sh
-# Using npm
-npm run ios
+• If shipment is received:
+  - User can tap and open a modal form  
+  - Fill shipment receiving details  
+  - Update delivery confirmation  
 
-# OR using Yarn
-yarn ios
-```
+• Item-level status can also be updated (Shipped / Not Shipped)
 
-If everything is set up correctly, you should see your new app running in the Android Emulator, iOS Simulator, or your connected device.
+---
 
-This is one way to run your app — you can also build it directly from Android Studio or Xcode.
+🏢 Vendors Module
 
-## Step 3: Modify your app
+The Vendors screen manages all supplier data.
 
-Now that you have successfully run the app, let's make changes!
+Features:
 
-Open `App.tsx` in your text editor of choice and make some changes. When you save, your app will automatically update and reflect these changes — this is powered by [Fast Refresh](https://reactnative.dev/docs/fast-refresh).
+• List of all vendors  
+• Tap on a vendor to view detailed profile  
+• Vendor detail screen includes:
+  - Personal information  
+  - Business details  
+  - Bank account information  
+• Structured vendor relationship management  
 
-When you want to forcefully reload, for example to reset the state of your app, you can perform a full reload:
+---
 
-- **Android**: Press the <kbd>R</kbd> key twice or select **"Reload"** from the **Dev Menu**, accessed via <kbd>Ctrl</kbd> + <kbd>M</kbd> (Windows/Linux) or <kbd>Cmd ⌘</kbd> + <kbd>M</kbd> (macOS).
-- **iOS**: Press <kbd>R</kbd> in iOS Simulator.
+👤 Profile Module
 
-## Congratulations! :tada:
+The Profile screen manages user account information.
 
-You've successfully run and modified your React Native App. :partying_face:
+Features:
 
-### Now what?
+• Basic user info:
+  - Name  
+  - Email  
+  - CNIC  
+  - Profile picture  
 
-- If you want to add this new React Native code to an existing application, check out the [Integration guide](https://reactnative.dev/docs/integration-with-existing-apps).
-- If you're curious to learn more about React Native, check out the [docs](https://reactnative.dev/docs/getting-started).
+• View Profile (Detailed View):
+  - Extended personal information  
+  - Bank details  
+  - Account-related information  
 
-# Troubleshooting
+• Authentication:
+  - Secure logout functionality  
+  - Session managed using AsyncStorage  
 
-If you're having issues getting the above steps to work, see the [Troubleshooting](https://reactnative.dev/docs/troubleshooting) page.
+---
 
-# Learn More
+🛠 Tech Stack
 
-To learn more about React Native, take a look at the following resources:
+• React Native (CLI)  
+• JavaScript  
+• REST APIs (Integrated into frontend screens)  
+• AsyncStorage  
+• React Navigation  
+• Modal-based UI handling  
+• Graph/Chart visualization  
 
-- [React Native Website](https://reactnative.dev) - learn more about React Native.
-- [Getting Started](https://reactnative.dev/docs/environment-setup) - an **overview** of React Native and how setup your environment.
-- [Learn the Basics](https://reactnative.dev/docs/getting-started) - a **guided tour** of the React Native **basics**.
-- [Blog](https://reactnative.dev/blog) - read the latest official React Native **Blog** posts.
-- [`@facebook/react-native`](https://github.com/facebook/react-native) - the Open Source; GitHub **repository** for React Native.
+---
+
+📌 Purpose
+
+This project demonstrates:
+
+• Real-world procurement workflow system  
+• RFQ-based enterprise architecture  
+• Vendor and order management system  
+• Frontend-focused mobile application development  
+• REST API integration into React Native screens  
+• Workflow-based navigation and state handling  
+• Internship-level React Native development skills  
+
+---
+
+👨‍💻 Developer
+
+Ameer Hamza  
+React Native Developer (Internship Level)
+
+---
+
+📄 License
+
+Educational and portfolio use only.
